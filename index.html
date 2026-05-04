@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SNEAKERS OG — Los N°1 en venta de zapatillas en Chile</title>
+<meta name="description" content="SNEAKERS OG. Zapatillas originales con entrega inmediata. Envíos a todo Chile. Más de 200 modelos. Todo método de pago." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070a;
+    --bg-2:#0d0d12;
+    --ink:#ffffff;
+    --ink-dim:#b7b7c0;
+    --ink-mute:#7a7a85;
+    --gold:#f6c84a;
+    --gold-2:#e0a516;
+    --gold-deep:#9c6a00;
+    --magenta:#ff2d7a;
+    --orange:#ff7a2d;
+    --card:#121218;
+    --line:rgba(255,255,255,.08);
+    --ring: conic-gradient(from 210deg, #ff2d7a 0%, #ff7a2d 25%, #f6c84a 50%, #ff7a2d 75%, #ff2d7a 100%);
+    --grad-gold: linear-gradient(135deg, #f6c84a 0%, #e0a516 55%, #9c6a00 100%);
+    --grad-fire: linear-gradient(135deg,#ff2d7a 0%, #ff7a2d 60%, #f6c84a 100%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#000}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#000}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#f6c84a,#9c6a00);border-radius:10px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* ambient backdrop */
+  body::before{
+    content:"";position:fixed;inset:-20vmax;z-index:-2;
+    background:
+      radial-gradient(40vmax 40vmax at 20% 0%, rgba(255,45,122,.18), transparent 60%),
+      radial-gradient(45vmax 45vmax at 80% 20%, rgba(246,200,74,.14), transparent 60%),
+      radial-gradient(50vmax 50vmax at 50% 100%, rgba(255,122,45,.10), transparent 60%),
+      #07070a;
+    filter:blur(30px);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  /* NAV */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:rgba(7,7,10,.55);backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid transparent;transition:all .3s ease;
+  }
+  .nav.scrolled{background:rgba(7,7,10,.85);border-bottom-color:var(--line)}
+  .nav .brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:900;letter-spacing:.5px}
+  .nav .brand .mini{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ring);padding:2px;display:grid;place-items:center;
+  }
+  .nav .brand .mini span{
+    width:100%;height:100%;border-radius:50%;background:#000;
+    display:grid;place-items:center;
+    font-family:'Unbounded',sans-serif;font-weight:900;color:var(--gold);font-size:11px;letter-spacing:.5px;
+  }
+  .nav .links{display:flex;gap:28px;font-size:14px;color:var(--ink-dim);font-weight:500}
+  .nav .links a{transition:color .2s}
+  .nav .links a:hover{color:var(--gold)}
+  .nav .cta{
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px;
+    background:var(--grad-gold);color:#111;letter-spacing:.3px;
+    box-shadow:0 6px 20px rgba(246,200,74,.25);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav .cta:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(246,200,74,.38)}
+  .burger{display:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);place-items:center}
+  .burger span,.burger span::before,.burger span::after{content:"";display:block;width:16px;height:2px;background:#fff;position:relative}
+  .burger span::before{position:absolute;top:-5px}
+  .burger span::after{position:absolute;top:5px}
+  @media (max-width:780px){ .nav .links,.nav .cta{display:none} .burger{display:grid} }
+
+  /* HERO */
+  .hero{
+    position:relative;padding:120px 24px 70px;display:grid;gap:48px;max-width:1200px;margin:0 auto;
+    grid-template-columns: 1.1fr 1fr;align-items:center;
+  }
+  @media (max-width:980px){ .hero{grid-template-columns:1fr;padding-top:100px} }
+
+  .hero-copy .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;
+    background:rgba(246,200,74,.08);border:1px solid rgba(246,200,74,.25);
+    color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+  }
+  .hero-copy .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .hero h1{
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:clamp(42px, 7vw, 88px);line-height:.95;letter-spacing:-.02em;
+    margin:22px 0 18px;
+  }
+  .hero h1 .stroke{
+    -webkit-text-stroke:2px var(--gold);color:transparent;
+  }
+  .hero h1 .gold{
+    background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 18px rgba(246,200,74,.35));
+  }
+  .hero p.lede{color:var(--ink-dim);font-size:18px;line-height:1.6;max-width:520px;margin-bottom:30px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;
+    font-weight:700;font-size:15px;letter-spacing:.2px;transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn.primary{background:var(--grad-gold);color:#111;box-shadow:0 12px 32px rgba(246,200,74,.3)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(246,200,74,.44)}
+  .btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.09)}
+  .btn svg{width:18px;height:18px}
+
+  .hero-stats{display:flex;gap:26px;margin-top:36px}
+  .hero-stats .s{border-left:2px solid var(--gold);padding-left:12px}
+  .hero-stats .s .num{font-family:'Unbounded',sans-serif;font-weight:900;font-size:28px}
+  .hero-stats .s .lbl{font-size:12px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.2em}
+
+  /* IG CARD */
+  .ig-card{
+    background:linear-gradient(160deg, #151520 0%, #0a0a10 100%);
+    border:1px solid var(--line);border-radius:28px;padding:26px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    position:relative;overflow:hidden;
+  }
+  .ig-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg, transparent 0 49%, rgba(246,200,74,.5) 50%, transparent 51% 100%);
+    height:1px;top:auto;bottom:0;opacity:.7;
+  }
+  .ig-top{display:flex;gap:20px;align-items:flex-start}
+  .ig-avatar{
+    width:96px;height:96px;border-radius:50%;padding:3px;
+    background:var(--ring);flex-shrink:0;
+    animation: spinRing 8s linear infinite;
+  }
+  @keyframes spinRing{to{filter:hue-rotate(360deg)}}
+  .ig-avatar > div{
+    width:100%;height:100%;border-radius:50%;background:#000;padding:3px;
+  }
+  .ig-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .ig-head{flex:1;min-width:0}
+  .ig-handle{display:flex;align-items:center;gap:8px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px}
+  .ig-handle a:hover{color:var(--gold)}
+  .verified{
+    width:20px;height:20px;border-radius:50%;
+    background:linear-gradient(135deg,#1ea8f1 0%,#0066ff 100%);
+    display:inline-grid;place-items:center;box-shadow:0 4px 12px rgba(30,168,241,.45);
+    flex-shrink:0;
+  }
+  .verified svg{width:12px;height:12px;fill:#fff}
+  .ig-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .ig-actions button{
+    flex:1;min-width:0;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;
+    background:rgba(255,255,255,.06);color:#fff;transition:background .2s;
+    border:1px solid transparent;
+  }
+  .ig-actions button.main{background:var(--grad-gold);color:#111}
+  .ig-actions button:not(.main):hover{background:rgba(255,255,255,.1)}
+
+  .ig-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 16px;
+    padding:14px;background:rgba(255,255,255,.03);border-radius:16px;border:1px solid var(--line)}
+  .ig-stats div{text-align:center}
+  .ig-stats .v{font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px}
+  .ig-stats .l{font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.15em;margin-top:2px}
+
+  .ig-name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:17px;margin-bottom:6px}
+  .ig-cat{color:var(--ink-mute);font-size:13px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.18em}
+  .ig-bio{font-size:14px;line-height:1.7;color:var(--ink-dim);white-space:pre-line}
+  .ig-bio strong{color:#fff}
+
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .mini-grid .cell{aspect-ratio:1;overflow:hidden;position:relative;background:#000}
+  .mini-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .mini-grid .cell:hover img{transform:scale(1.08)}
+  .mini-grid .cell::after{
+    content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5));
+    opacity:0;transition:opacity .3s;
+  }
+  .mini-grid .cell:hover::after{opacity:1}
+
+  /* MARQUEE */
+  .marquee{
+    overflow:hidden;white-space:nowrap;padding:26px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(246,200,74,.02);
+    margin-top:40px;
+  }
+  .marquee .track{display:inline-flex;gap:46px;animation:scroll 30s linear infinite;will-change:transform}
+  .marquee span{font-family:'Unbounded',sans-serif;font-weight:900;font-size:30px;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px var(--gold);display:inline-flex;align-items:center;gap:46px}
+  .marquee span::after{content:"★";color:var(--gold);-webkit-text-stroke:0;font-size:22px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:100px 24px;max-width:1200px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:60px}
+  .section-head .tag{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px;display:inline-block}
+  .section-head h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0}
+  .section-head p{color:var(--ink-dim);max-width:640px;margin:16px auto 0;font-size:17px;line-height:1.6}
+
+  /* SERVICIOS / VENTAJAS */
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .svc{
+    position:relative;padding:32px 24px;border-radius:20px;
+    background:linear-gradient(160deg,#131320 0%,#0b0b11 100%);
+    border:1px solid var(--line);overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .svc:hover{transform:translateY(-4px);border-color:rgba(246,200,74,.35)}
+  .svc::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+  }
+  .svc:hover::before{transform:scaleX(1)}
+  .svc .icn{
+    width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(246,200,74,.1);border:1px solid rgba(246,200,74,.3);color:var(--gold);
+    margin-bottom:18px;
+  }
+  .svc .icn svg{width:26px;height:26px}
+  .svc h3{font-family:'Unbounded',sans-serif;font-weight:800;font-size:20px;margin:0 0 8px}
+  .svc p{color:var(--ink-dim);font-size:14.5px;line-height:1.6;margin:0}
+
+  /* GALLERY */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:880px){ .gal{grid-template-columns:repeat(2,1fr)} }
+  .gal .g{
+    position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000;
+    border:1px solid var(--line);
+  }
+  .gal .g img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease, filter .4s ease}
+  .gal .g:hover img{transform:scale(1.08);filter:saturate(1.15)}
+  .gal .g::before{
+    content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7));z-index:1;opacity:0;transition:opacity .35s;
+  }
+  .gal .g::after{
+    content:"SOG · Ver en Instagram";
+    position:absolute;left:14px;bottom:12px;color:#fff;z-index:2;
+    font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    opacity:0;transform:translateY(10px);transition:opacity .35s, transform .35s;
+  }
+  .gal .g:hover::before,.gal .g:hover::after{opacity:1;transform:translateY(0)}
+  .gal .g.feat{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  @media (max-width:880px){ .gal .g.feat{grid-column:span 2;grid-row:span 1;aspect-ratio:1} }
+
+  .gallery-cta{text-align:center;margin-top:40px}
+
+  /* METRICS */
+  .metrics{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:36px;border-radius:24px;
+    background:linear-gradient(160deg,#141421,#0a0a10);border:1px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .metrics::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 50% 0%, rgba(246,200,74,.12), transparent 70%);
+  }
+  @media (max-width:780px){ .metrics{grid-template-columns:repeat(2,1fr)} }
+  .metric{text-align:center;position:relative;padding:20px 8px}
+  .metric .n{
+    font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(38px,5vw,58px);line-height:1;
+    background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .metric .u{color:var(--gold);font-weight:800;font-size:18px;margin-left:2px}
+  .metric .l{color:var(--ink-dim);font-size:13px;text-transform:uppercase;letter-spacing:.2em;margin-top:10px}
+
+  /* PARALLAX STRIPE */
+  .parallax{
+    position:relative;padding:110px 24px;text-align:center;overflow:hidden;
+    background:linear-gradient(180deg, transparent 0%, rgba(246,200,74,.04) 50%, transparent 100%);
+  }
+  .parallax .big{
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:clamp(40px,7vw,96px);line-height:.95;letter-spacing:-.01em;
+  }
+  .parallax .sub{color:var(--ink-dim);font-size:18px;margin-top:22px;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.6}
+  .parallax .float{position:absolute;opacity:.08;font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(120px,18vw,260px);white-space:nowrap;color:var(--gold);pointer-events:none;will-change:transform}
+  .parallax .f1{top:10%;left:-5%}
+  .parallax .f2{bottom:5%;right:-10%}
+
+  /* CONTACT */
+  .contact-wrap{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;
+    background:linear-gradient(160deg,#14141f,#0a0a10);border:1px solid var(--line);
+    border-radius:28px;padding:50px;overflow:hidden;position:relative;
+  }
+  @media (max-width:880px){ .contact-wrap{grid-template-columns:1fr;padding:34px} }
+  .contact-wrap::before{
+    content:"";position:absolute;top:-60%;right:-20%;width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(246,200,74,.18), transparent);
+    pointer-events:none;
+  }
+  .contact-wrap h3{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(28px,4vw,40px);margin:0 0 14px;line-height:1.05}
+  .contact-wrap p{color:var(--ink-dim);font-size:16px;line-height:1.6;margin-bottom:26px}
+  .channel{
+    display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:10px;
+    transition:transform .2s, border-color .2s;
+  }
+  .channel:hover{transform:translateY(-2px);border-color:rgba(246,200,74,.35)}
+  .channel .ic{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+    background:var(--grad-gold);color:#111;
+  }
+  .channel .ic svg{width:22px;height:22px}
+  .channel .tx .h{font-weight:800;font-size:15px}
+  .channel .tx .s{color:var(--ink-mute);font-size:13px}
+
+  /* FOOTER */
+  footer{
+    padding:50px 24px 30px;border-top:1px solid var(--line);
+    text-align:center;color:var(--ink-mute);font-size:13px;
+  }
+  footer .brand-foot{display:inline-flex;align-items:center;gap:14px;margin-bottom:14px}
+  footer .brand-foot .mini{width:34px;height:34px;border-radius:50%;background:var(--ring);padding:2px}
+  footer .brand-foot .mini span{width:100%;height:100%;border-radius:50%;background:#000;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:900;color:var(--gold);font-size:10px}
+  footer .brand-foot strong{font-family:'Unbounded',sans-serif;color:#fff;letter-spacing:.4px}
+  footer .socials{display:flex;gap:10px;justify-content:center;margin:16px 0}
+  footer .socials a{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s, border-color .2s;
+  }
+  footer .socials a:hover{background:rgba(246,200,74,.12);border-color:var(--gold)}
+  footer .socials svg{width:18px;height:18px;fill:#fff}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.delay-1{transition-delay:.08s}
+  .reveal.delay-2{transition-delay:.16s}
+  .reveal.delay-3{transition-delay:.24s}
+  .reveal.delay-4{transition-delay:.32s}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <div class="mini"><span>SOG</span></div>
+    SNEAKERS OG
+  </a>
+  <div class="links">
+    <a href="#ventajas">Ventajas</a>
+    <a href="#galeria">Drops</a>
+    <a href="#metricas">Comunidad</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener" class="cta">Comprar ahora →</a>
+  <div class="burger"><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="eyebrow reveal">LOS N°1 EN CHILE · 🇨🇱</div>
+    <h1 class="reveal delay-1">
+      Tus <span class="gold">zapatillas</span><br/>
+      <span class="stroke">originales</span>,<br/>
+      entrega <span class="gold">inmediata</span>.
+    </h1>
+    <p class="lede reveal delay-2">
+      SNEAKERS OG es la tienda online #1 de zapatillas en Chile. Más de 200 modelos con stock en mano, envíos a todo el país y todos los métodos de pago aceptados. Verificados en Instagram.
+    </p>
+    <div class="hero-ctas reveal delay-3">
+      <a class="btn primary" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="#111" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#111" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#111"/></svg>
+        Pedir por Instagram
+      </a>
+      <a class="btn ghost" href="#galeria">Ver drops disponibles</a>
+    </div>
+    <div class="hero-stats reveal delay-4">
+      <div class="s"><div class="num" data-count="26200">0</div><div class="lbl">Seguidores IG</div></div>
+      <div class="s"><div class="num" data-count="84">0</div><div class="lbl">Publicaciones</div></div>
+      <div class="s"><div class="num" data-count="200" data-suffix="+">0</div><div class="lbl">Modelos disponibles</div></div>
+    </div>
+  </div>
+
+  <!-- IG CARD -->
+  <div class="ig-card reveal delay-2">
+    <div class="ig-top">
+      <div class="ig-avatar"><div><img src="assets/instagram/profile.jpg" alt="Foto de perfil SNEAKERS OG" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23111%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2258%22 text-anchor=%22middle%22 fill=%22%23f6c84a%22 font-size=%2228%22 font-family=%22Unbounded%22 font-weight=%22900%22>SOG</text></svg>'"></div></div>
+      <div class="ig-head">
+        <div class="ig-handle">
+          <a href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener">sneakers.og3__</a>
+          <span class="verified" title="Cuenta verificada">
+            <svg viewBox="0 0 16 16"><path d="M7 11L3.5 7.5l1.4-1.4L7 8.2l4.1-4.1 1.4 1.4z"/></svg>
+          </span>
+        </div>
+        <div class="ig-actions">
+          <button class="main" onclick="window.open('https://instagram.com/sneakers.og3__','_blank')">Seguir</button>
+          <button onclick="window.open('https://instagram.com/sneakers.og3__','_blank')">Mensaje</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-stats">
+      <div><div class="v">84</div><div class="l">Publicaciones</div></div>
+      <div><div class="v">26,2K</div><div class="l">Seguidores</div></div>
+      <div><div class="v">11</div><div class="l">Seguidos</div></div>
+    </div>
+
+    <div class="ig-name">SNEAKERS OG 🥇👟🇨🇱</div>
+    <div class="ig-cat">Tienda de zapatillas · Chile</div>
+    <div class="ig-bio">💔 | CUENTA DE RESPALDO
+( CUENTA ANTERIOR 178K Y 130K 😭 )
+👟 | ZAPATILLAS ENTREGA INMEDIATA 🛍
+🚚 | ENVÍOS A TODO CHILE 🇨🇱
+💰 | TODO MÉTODO DE PAGO 💰🧮💳</div>
+
+    <div class="mini-grid">
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-1.jpg" alt="Post 1"></a>
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-2.jpg" alt="Post 2"></a>
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-3.jpg" alt="Post 3"></a>
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-4.jpg" alt="Post 4"></a>
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-5.jpg" alt="Post 5"></a>
+      <a class="cell" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-6.jpg" alt="Post 6"></a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track">
+    <span>ENTREGA INMEDIATA</span>
+    <span>ENVÍOS A TODO CHILE</span>
+    <span>TODO MÉTODO DE PAGO</span>
+    <span>+200 MODELOS</span>
+    <span>VERIFICADOS</span>
+    <span>N°1 EN VENTAS 🇨🇱</span>
+    <!-- duplicate -->
+    <span>ENTREGA INMEDIATA</span>
+    <span>ENVÍOS A TODO CHILE</span>
+    <span>TODO MÉTODO DE PAGO</span>
+    <span>+200 MODELOS</span>
+    <span>VERIFICADOS</span>
+    <span>N°1 EN VENTAS 🇨🇱</span>
+  </div>
+</div>
+
+<!-- VENTAJAS -->
+<section id="ventajas">
+  <div class="section-head reveal">
+    <span class="tag">Por qué SOG</span>
+    <h2>La forma más rápida y<br/>segura de comprar zapatillas en Chile</h2>
+    <p>Stock real en Chile. Nada de preventas ni esperas eternas. Pagas, y te llegan.</p>
+  </div>
+
+  <div class="services">
+    <div class="svc reveal">
+      <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Entrega inmediata</h3>
+      <p>Todas las zapatillas están disponibles en mano. Sin preventas, sin demoras. Compras y se despachan.</p>
+    </div>
+    <div class="svc reveal delay-1">
+      <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 11h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+      <h3>Envíos a todo Chile</h3>
+      <p>Despacho seguro a cualquier región del país vía Chilexpress. Entrega privada en Santiago.</p>
+    </div>
+    <div class="svc reveal delay-2">
+      <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 11h20M7 16h3"/></svg></div>
+      <h3>Todo método de pago</h3>
+      <p>Transferencia, tarjetas, efectivo, apps de pago. Elige el que más te acomode y te guiamos paso a paso.</p>
+    </div>
+    <div class="svc reveal delay-3">
+      <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v6c0 5-4 8-9 9-5-1-9-4-9-9V7l9-5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Comunidad verificada</h3>
+      <p>Cuenta verificada en Instagram y más de 334K seguidores sumando las cuentas históricas. Cientos de entregas publicadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX STRIPE -->
+<div class="parallax">
+  <div class="float f1" data-speed="0.15">OG · OG · OG</div>
+  <div class="float f2" data-speed="-0.12">SNEAKERS</div>
+  <div class="big reveal">
+    El <span style="color:var(--gold)">par</span> que<br/>
+    buscabas, <span style="color:var(--gold)">hoy</span>.
+  </div>
+  <p class="sub reveal delay-1">Nike · Jordan · Adidas · Yeezy · Air Force · Dunk · New Balance — los modelos que todos piden, en stock, listos para enviarte.</p>
+</div>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-head reveal">
+    <span class="tag">Drops · Instagram</span>
+    <h2>Lo que está saliendo<br/>esta semana</h2>
+    <p>Imágenes reales desde nuestro perfil @sneakers.og3__. Cada foto corresponde a un modelo disponible — pregunta por talle y precio por DM.</p>
+  </div>
+
+  <div class="gal">
+    <a class="g feat reveal" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-5.jpg" alt="Drop destacado"></a>
+    <a class="g reveal delay-1" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-2.jpg" alt="Drop"></a>
+    <a class="g reveal delay-1" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-3.jpg" alt="Drop"></a>
+    <a class="g reveal delay-2" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-4.jpg" alt="Drop"></a>
+    <a class="g reveal delay-2" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-6.jpg" alt="Drop"></a>
+    <a class="g reveal delay-3" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-7.jpg" alt="Drop"></a>
+    <a class="g reveal delay-3" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-8.jpg" alt="Drop"></a>
+    <a class="g reveal delay-4" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-9.jpg" alt="Drop"></a>
+    <a class="g reveal delay-4" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-10.jpg" alt="Drop"></a>
+    <a class="g reveal" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-11.jpg" alt="Drop"></a>
+    <a class="g reveal delay-1" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener"><img src="assets/instagram/post-12.jpg" alt="Drop"></a>
+  </div>
+
+  <div class="gallery-cta reveal">
+    <a class="btn primary" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener">
+      Ver catálogo completo en Instagram
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metricas">
+  <div class="section-head reveal">
+    <span class="tag">La comunidad SOG</span>
+    <h2>Una historia de más<br/>de 334.000 sneakerheads</h2>
+    <p>Entre la cuenta actual y las dos cuentas históricas, SOG ha movido la comunidad de zapatillas más grande de Chile.</p>
+  </div>
+
+  <div class="metrics reveal">
+    <div class="metric"><div class="n"><span data-count="334">0</span><span class="u">K+</span></div><div class="l">Comunidad histórica</div></div>
+    <div class="metric"><div class="n"><span data-count="26200">0</span></div><div class="l">Seguidores IG actual</div></div>
+    <div class="metric"><div class="n"><span data-count="200" data-suffix="+">0</span></div><div class="l">Modelos en stock</div></div>
+    <div class="metric"><div class="n"><span data-count="16">0</span><span class="u">/16</span></div><div class="l">Regiones con envío</div></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-wrap reveal">
+    <div>
+      <span class="tag" style="color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase">Contacto</span>
+      <h3>Compra tu par por<br/>Instagram ahora mismo</h3>
+      <p>Escríbenos por DM con el modelo y talla que buscas. Te confirmamos stock, te pasamos el precio y coordinamos envío o entrega el mismo día.</p>
+
+      <a class="channel" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+        <div class="tx"><div class="h">@sneakers.og3__</div><div class="s">Instagram · DM directo</div></div>
+      </a>
+
+      <a class="channel" href="https://tiktok.com/@sneakers.og3_" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12a4 4 0 104 4V3h4a5 5 0 005 5"/></svg></div>
+        <div class="tx"><div class="h">@sneakers.og3_</div><div class="s">TikTok · Contenido y drops</div></div>
+      </a>
+
+      <a class="channel" href="https://instagram.com/sneakers.og3_" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div>
+        <div class="tx"><div class="h">Cuenta hermana 124K</div><div class="s">@sneakers.og3_ en Instagram</div></div>
+      </a>
+    </div>
+
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div style="padding:26px;border-radius:20px;background:rgba(0,0,0,.35);border:1px solid var(--line);position:relative;z-index:1">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px;margin-bottom:16px">Cómo comprar</div>
+        <ol style="padding-left:20px;margin:0;color:var(--ink-dim);line-height:1.8;font-size:15px">
+          <li>Entra a <strong style="color:#fff">@sneakers.og3__</strong> y escríbenos por DM.</li>
+          <li>Cuéntanos qué modelo y talla quieres.</li>
+          <li>Te confirmamos stock y te enviamos el valor final.</li>
+          <li>Pagas con el método que prefieras.</li>
+          <li>Despachamos ese mismo día.</li>
+        </ol>
+        <a class="btn primary" style="margin-top:22px;width:100%;justify-content:center" href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener">
+          Abrir Instagram →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand-foot">
+    <div class="mini"><span>SOG</span></div>
+    <strong>SNEAKERS OG · Chile 🇨🇱</strong>
+  </div>
+  <div class="socials">
+    <a href="https://instagram.com/sneakers.og3__" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 7.5zm0 2A2.5 2.5 0 119.5 12 2.5 2.5 0 0112 9.5zM17.5 5.9a1.1 1.1 0 11-1.1 1.1 1.1 1.1 0 011.1-1.1z"/></svg>
+    </a>
+    <a href="https://tiktok.com/@sneakers.og3_" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M20 7.7a6.7 6.7 0 01-4.3-1.6v7.3a5.9 5.9 0 11-5.9-5.9v3a2.9 2.9 0 102.9 2.9V2h3a3.7 3.7 0 004.3 3.7z"/></svg>
+    </a>
+    <a href="https://instagram.com/sneakers.og3_" target="_blank" rel="noopener" aria-label="Instagram cuenta hermana">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 7.5zm0 2A2.5 2.5 0 119.5 12 2.5 2.5 0 0112 9.5zM17.5 5.9a1.1 1.1 0 11-1.1 1.1 1.1 1.1 0 011.1-1.1z"/></svg>
+    </a>
+  </div>
+  <div>© <span id="y"></span> SNEAKERS OG. Todos los derechos reservados. Las marcas mostradas pertenecen a sus respectivos dueños.</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // nav scrolled
+  const nav = document.getElementById('nav');
+  const onScroll = () => { nav.classList.toggle('scrolled', window.scrollY > 16); };
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // counters
+  const fmt = (n) => n.toLocaleString('es-CL');
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.getAttribute('data-count'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      const dur = 1400;
+      const start = performance.now();
+      const isThousands = target >= 1000;
+      const step = (now) => {
+        const t = Math.min(1, (now - start)/dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        let v = target * eased;
+        if (isThousands) {
+          if (target >= 1000 && target < 100000) {
+            el.textContent = (v/1000).toFixed(v < 999 ? 0 : 1).replace('.', ',') + 'K' + suffix;
+          } else {
+            el.textContent = fmt(Math.round(v)) + suffix;
+          }
+        } else {
+          el.textContent = Math.round(v) + suffix;
+        }
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          if (target === 26200) el.textContent = '26,2K';
+          else if (target === 334) el.textContent = '334';
+          else el.textContent = fmt(Math.round(target)) + suffix;
+        }
+      };
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    });
+  }, { threshold:.5 });
+  counters.forEach(c => cio.observe(c));
+
+  // parallax floats
+  const floats = document.querySelectorAll('.float');
+  document.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    floats.forEach(f => {
+      const s = parseFloat(f.getAttribute('data-speed')) || 0.1;
+      f.style.transform = `translateX(${y * s}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
